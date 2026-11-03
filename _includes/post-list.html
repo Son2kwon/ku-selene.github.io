@@ -11,7 +11,7 @@
       <h3>
         <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
       </h3>
-      {% if post_type == "article" %}
+      {% if post_type == "article" and include.show_author != false %}
         {% include article-author.html post=post compact=true %}
       {% endif %}
       {% if site.show_excerpts %}

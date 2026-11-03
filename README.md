@@ -85,8 +85,8 @@ tags: [Research, Ideas]
 글 내용을 Markdown으로 작성합니다.
 ```
 
-Article에는 `author`에 개인 작성자 이름을 입력해주세요. 이름과 사진은 홈·전체 목록 및
-본문 상단에 표시됩니다. `author_image`에는 사이트 루트 기준 상대 경로
+Article에는 `author`에 개인 작성자 이름을 입력해주세요. 이름과 사진은 News & Article 전체 목록과
+본문 상단에 표시되며, 홈의 최근 글 목록에서는 표시하지 않습니다. `author_image`에는 사이트 루트 기준 상대 경로
 (`assets/images/작성자사진.jpg` 또는 `/assets/images/작성자사진.jpg`)나 외부 절대 URL
 (`https://example.com/photo.jpg`)을 입력할 수 있습니다.
 사진을 생략하면 이름의 첫 글자가 표시됩니다.
