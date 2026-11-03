@@ -1,0 +1,13 @@
+{% if include.post.author and include.post.author != empty %}
+  <div class="article-author{% if include.compact %} article-author--compact{% endif %}"{% unless include.compact %} itemprop="author" itemscope itemtype="http://schema.org/Person"{% endunless %}>
+    {% if include.post.author_image %}
+      <img class="article-author-avatar" src="{{ include.post.author_image | relative_url | escape }}" alt="" width="56" height="56">
+    {% else %}
+      <span class="article-author-avatar article-author-initial" aria-hidden="true">{{ include.post.author | slice: 0 | upcase | escape }}</span>
+    {% endif %}
+    <div class="article-author-info">
+      <span class="article-author-label">{% if include.compact %}By{% else %}Written by{% endif %}</span>
+      <span class="article-author-name p-author h-card"{% unless include.compact %} itemprop="name"{% endunless %}>{{ include.post.author | escape }}</span>
+    </div>
+  </div>
+{% endif %}

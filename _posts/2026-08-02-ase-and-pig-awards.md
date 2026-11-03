@@ -1,5 +1,6 @@
 ---
 layout: post
+post_type: news
 title: "Two Papers Accepted at ASE'26—and Two Awards for Pig! 🥳"
 date: 2026-08-02 11:00:00 +0900
 categories: selene paper

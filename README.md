@@ -51,10 +51,50 @@ bundle exec jekyll serve
 다음 위치에서 필요한 파일을 편집합니다.
 
 * `index.md` : 메인 페이지
+* `news.md` : News & Article 전체 목록 페이지 (`/news/`)
 * `_publications/` : 논문 목록
 * `members.md` 및 `/members/` 폴더 : 멤버 페이지
-* `_posts/` : 새 소식/공지
+* `_posts/` : News(연구실 소식) 및 Article(블로그 글)
 * 기타 페이지 파일들
+
+### News & Article 작성하기
+
+메인 페이지의 **News & Article** 목록에는 유형 구분 없이 최근 글 5개를 보여줍니다.
+**Show more** 링크 또는 상단의 **News & Article** 메뉴를 누르면 전체 목록 페이지(`/news/`)로 이동합니다.
+전체 목록에서는 News와 Article을 함께 최신순으로 보여주며, 각 글의 배지로 유형을 구분합니다.
+
+`_posts/YYYY-MM-DD-slug.md` 파일을 만들고, 상단의 YAML front matter에
+`post_type`을 다음 중 하나로 지정하세요.
+
+* `news`: 연구실 소식, 논문 채택, 수상, 행사 및 모집 공지
+* `article`: 구성원이 개인의 해설, 경험, 아이디어 등을 공유하는 블로그 글
+
+예를 들어 Article은 다음과 같이 작성합니다.
+
+```markdown
+---
+layout: post
+title: "연구 아이디어를 발전시키는 과정"
+date: 2026-11-03 09:00:00 +0900
+post_type: article
+author: 작성자 이름
+author_image: assets/images/작성자사진.jpg # 선택: 사이트 내 경로 또는 외부 절대 URL
+tags: [Research, Ideas]
+---
+
+글 내용을 Markdown으로 작성합니다.
+```
+
+Article에는 `author`에 개인 작성자 이름을 입력해주세요. 이름과 사진은 홈·전체 목록 및
+본문 상단에 표시됩니다. `author_image`에는 사이트 루트 기준 상대 경로
+(`assets/images/작성자사진.jpg` 또는 `/assets/images/작성자사진.jpg`)나 외부 절대 URL
+(`https://example.com/photo.jpg`)을 입력할 수 있습니다.
+사진을 생략하면 이름의 첫 글자가 표시됩니다.
+
+연구실 소식은 `post_type: news`로 지정합니다. `post_type`을 생략하면 기본값은
+`news`입니다. 기존 소식 글은 News로 분류되어 있으며, 유형은 목록과 본문 상단에 표시됩니다.
+`categories`와 `tags`는 주제 분류용으로 별도 사용합니다. 유형만 바꾸면 기존 글의 URL은 유지됩니다.
+
 
 ##### 추천: 새 브랜치에서 작업하기
 

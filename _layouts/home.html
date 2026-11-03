@@ -2,33 +2,29 @@
 layout: default
 ---
 
-<div class="home">
-  {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
-  {%- endif -%}
+{%- if page.title -%}
+  <header class="home-hero">
+    <div class="wrapper home-hero-inner">
+      <div class="home-hero-art" aria-hidden="true">
+        {% include hero-network.svg %}
+      </div>
+      <div class="home-hero-content">
+        <h1 class="page-heading">{{ page.title | escape }}</h1>
+      </div>
+    </div>
+  </header>
+{%- endif -%}
+
+<div class="home wrapper">
   
   {%- if site.posts.size > 0 -%}
 
-    <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
-    <ul class="post-list">
-      {% assign sorted_posts = site.posts | sort: "date" | reverse %}
-      {%- for post in sorted_posts -%}
-      <li>
-        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
-        <h3>
-          <a class="post-link" href="{{ post.url | relative_url }}">
-            {{ post.title | escape }}
-          </a>
-        </h3>
-        {%- if site.show_excerpts -%}
-          {{ post.excerpt }}
-        {%- endif -%}
-      </li>
-      {%- endfor -%}
-    </ul>
-
-    <!-- <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p> -->
+    <section aria-labelledby="post-list-heading">
+      <h2 class="post-list-heading" id="post-list-heading">{{ page.list_title | default: "News & Article" | escape }}</h2>
+      {% assign recent_posts = site.posts | sort: "date" | reverse | slice: 0, 5 %}
+      {% include post-list.html posts=recent_posts %}
+      <p class="post-show-more"><a href="{{ '/news/' | relative_url }}">Show more <span aria-hidden="true">→</span></a></p>
+    </section>
   {%- endif -%}
 
   {{ content }}

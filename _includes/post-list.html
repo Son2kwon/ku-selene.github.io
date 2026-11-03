@@ -1,0 +1,22 @@
+<ul class="post-list" id="post-list">
+  {% for post in include.posts %}
+    {% assign post_type = "news" %}
+    {% if post.post_type == "article" %}{% assign post_type = "article" %}{% endif %}
+    <li data-post-type="{{ post_type }}">
+      {% assign date_format = site.minima.date_format | default: "%b %-d, %Y" %}
+      <div class="post-list-meta">
+        {% include post-type.html post=post %}
+        <time class="post-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
+      </div>
+      <h3>
+        <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </h3>
+      {% if post_type == "article" %}
+        {% include article-author.html post=post compact=true %}
+      {% endif %}
+      {% if site.show_excerpts %}
+        {{ post.excerpt }}
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

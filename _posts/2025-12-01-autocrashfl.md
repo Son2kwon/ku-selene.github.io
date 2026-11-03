@@ -1,5 +1,6 @@
 ---
 layout: post
+post_type: news
 title:  "Our AutoCrashFL (AutoFL Series) Paper Is Accepted to the ICSE'26 SEIP Track 🇧🇷"
 date:   2025-12-01 09:00:00 +0900
 categories: selene paper

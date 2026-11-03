@@ -40,6 +40,13 @@ theme: minima
 plugins: 
   - "jekyll-feed"
 
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      post_type: news
+
 collections:
   publications:
     output: true

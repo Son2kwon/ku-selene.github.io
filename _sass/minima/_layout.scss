@@ -52,7 +52,7 @@
     }
   }
 
-  @include media-query($on-palm) {
+  @include media-query(800px) {
     position: absolute;
     top: 9px;
     right: $spacing-unit / 2;
@@ -186,12 +186,160 @@
   flex: 1;
 }
 
+.page-content--home {
+  padding-top: 0;
+}
+
 .page-heading {
   @include relative-font-size(2);
 }
 
 .post-list-heading {
   @include relative-font-size(1.75);
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+  margin-bottom: 48px;
+  padding: 64px 0;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(50, 102, 135, .35), transparent 65%),
+    radial-gradient(ellipse at 0% 100%, rgba(124, 18, 28, .42), transparent 70%),
+    #111e2d;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .page-heading {
+    max-width: 700px;
+    margin-bottom: 0;
+    color: #fff;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.8px;
+    text-wrap: balance;
+  }
+
+  @include media-query($on-palm) {
+    margin-bottom: 36px;
+    padding: 40px 0;
+
+    .page-heading {
+      font-size: 30px;
+      letter-spacing: -0.4px;
+    }
+  }
+}
+
+.home-hero-inner,
+.home-hero-content {
+  position: relative;
+}
+
+.home-hero-art {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: -50px;
+  width: 52%;
+  transform: translateY(-50%);
+  opacity: .65;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  @include media-query($on-palm) {
+    right: -100px;
+    width: 100%;
+    opacity: .3;
+  }
+}
+
+.home {
+  > h2,
+  .post-list-heading {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid $grey-color-light;
+    color: $text-color;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  > h2 {
+    margin-top: 48px;
+  }
+
+  @include media-query($on-palm) {
+    > h2,
+    .post-list-heading {
+      font-size: 20px;
+    }
+
+    > h2 {
+      margin-top: 36px;
+    }
+  }
+}
+
+.post-show-more {
+  text-align: right;
+
+  a {
+    display: inline-block;
+    padding: 8px 0;
+    color: $grey-color;
+    font-weight: 500;
+  }
+}
+
+.post-archive > .page-heading {
+  margin-bottom: $spacing-unit;
+  font-weight: 700;
+}
+
+.post-list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.post-type {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-size: $small-font-size;
+  font-weight: 500;
+  color: $brand-color;
+  background: #f8edef;
+}
+
+.post-type--article {
+  color: $point-color;
+  background: mix($point-color, #fff, 8%);
+}
+
+.post-header .post-type {
+  margin-bottom: 12px;
 }
 
 .post-list {
@@ -202,6 +350,10 @@
     margin-bottom: $spacing-unit;
     border-left: solid 10px $brand-color;
     padding-left: 15px;
+
+    &[data-post-type="article"] {
+      border-left-color: $point-color;
+    }
   }
 }
 
@@ -217,6 +369,7 @@
 
 .post-link {
   display: block;
+  color: $text-color;
   @include relative-font-size(1.1);
 }
 
@@ -227,6 +380,75 @@
  */
 .post-header {
   margin-bottom: $spacing-unit;
+}
+
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-left: 3px solid $point-color;
+  border-radius: 0 6px 6px 0;
+  background: mix($point-color, #fff, 4%);
+}
+
+.article-author-avatar {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.article-author-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $point-color;
+  background: mix($point-color, #fff, 10%);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.article-author-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.article-author-label {
+  display: block;
+  color: $grey-color-dark;
+  font-size: $small-font-size;
+}
+
+.article-author-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: $text-color;
+
+}
+
+.article-author--compact {
+  gap: 8px;
+  margin: -5px 0 15px;
+  padding: 0;
+  border: 0;
+  background: none;
+
+  .article-author-avatar {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+    font-size: $small-font-size;
+  }
+
+  .article-author-label {
+    display: inline;
+    margin-right: 3px;
+  }
+
+  .article-author-name { font-size: $base-font-size; }
 }
 
 .post-title {

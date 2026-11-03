@@ -1,0 +1,15 @@
+---
+layout: default
+---
+
+<div class="post-archive">
+  <h1 class="page-heading">{{ page.title | escape }}</h1>
+  {{ content }}
+
+  {% if site.posts.size > 0 %}
+    {% assign sorted_posts = site.posts | sort: "date" | reverse %}
+    {% include post-list.html posts=sorted_posts %}
+  {% else %}
+    <p>No posts yet. Stay tuned!</p>
+  {% endif %}
+</div>

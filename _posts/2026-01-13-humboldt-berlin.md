@@ -1,5 +1,6 @@
 ---
 layout: post
+post_type: news
 title: "Gabin Is Visiting FONDA at Humboldt-Universität zu Berlin 🇩🇪"
 date: 2026-01-13 11:00:00 +0900
 categories: selene announcement

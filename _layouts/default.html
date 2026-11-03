@@ -7,10 +7,14 @@
 
     {%- include header.html -%}
 
-    <main class="page-content" aria-label="Content">
-      <div class="wrapper">
+    <main class="page-content{% if page.layout == 'home' %} page-content--home{% endif %}" aria-label="Content">
+      {% if page.layout == 'home' %}
         {{ content }}
-      </div>
+      {% else %}
+        <div class="wrapper">
+          {{ content }}
+        </div>
+      {% endif %}
     </main>
 
     {%- include footer.html -%}
