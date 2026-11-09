@@ -7,6 +7,7 @@ year: 2026
 month: 2026-10
 track: "Industry Showcase"
 keywords: "Root Cause Analysis, Fault Localization, Crash Debugging, Segmentation Faults, Disassembly, Stack Traces, Large Language Models, Coding Agents, Industrial Software, SAP HANA (C/C++)"
+doi: "10.1145/3832783.3834461"
 ---
 
 # Abstract
