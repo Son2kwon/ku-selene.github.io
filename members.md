@@ -75,7 +75,7 @@ permalink: /members/
     <span class="avatar-hover-text">You!</span>
   </div>
   <div>
-    <p class="name">We’re hiring graduate students for Spring 2027!</p>
+    <p class="name">We’re hiring graduate students for Spring 2028!</p>
     <p>Interested in SE? Reach out with your CV & transcript.</p>
     <div class="person-links">
       <a href="/join-us">💌 Join</a>
@@ -169,4 +169,25 @@ permalink: /members/
     </div>
 </div>
 
+</div>
+
+
+# Past Members
+
+<div class="people-grid">
+  <div class="person-card">
+    <div>
+      <p class="name">Ejun Park</p>
+      Undergraduate Intern<br />
+      Dec 2025 – Sep 2026
+    </div>
+  </div>
+
+  <div class="person-card">
+    <div>
+      <p class="name">Suin Moon</p>
+      Undergraduate Intern<br />
+      Feb 2026 – Jun 2026
+    </div>
+  </div>
 </div>
