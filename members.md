@@ -156,6 +156,22 @@ permalink: /members/
 </div>
 
 <div class="person-card">
+  <div class="avatar-wrapper">
+    <img class="avatar" src="/assets/images/uikwon.JPG" alt="Uikwon Son" />
+  </div>
+  <div>
+    <p class="name">Uikwon Son</p>
+    <ul>
+      <li>Undergraduate student, School of Computer Science and Engineering, Chung-Ang University</li>
+    </ul>
+    <div class="person-links">
+      <a href="/members/uikwon">Personal Page</a>
+      <a href="mailto:paulson0138@gmail.com">Email</a>
+    </div>
+  </div>
+</div>
+
+<div class="person-card">
     <div class="avatar-wrapper">
         <img src="/assets/images/sally-selene.png" class="avatar empty" alt="Empty position" />
         <span class="avatar-hover-text">You!</span>
@@ -166,7 +182,7 @@ permalink: /members/
     <div class="person-links">
         <a href="/join-us">💌 Join</a>
     </div>
-    </div>
+  </div>
 </div>
 
 </div>
